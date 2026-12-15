@@ -6,12 +6,14 @@ Do not require a venue, a fixed number of contributions, or a new workspace mere
 to start writing. If an essential fact is missing, ask a focused question or state
 the limitation while drafting supported material.
 
-For a substantial section or paper, identify the central question, conceptual
-contribution, and most important supported conclusion. Use these to form a compact
-argument outline connecting reasoning, evidence, and limits. Tie substantive
-claims to the actual provided source. This may remain working context; do not
-create an administrative evidence ledger for a small task. Preserve the difference
-between established findings, interpretations, proposals, and open questions.
+For a substantial section or paper, follow [Planning](planning.md): build a
+compact reader brief (audience task, prior knowledge, stakes, main and
+supporting claims, authoritative sources, and provenance), plan backward from
+the change readers should undergo, and check the argument structure before
+drafting. Tie substantive claims to the actual provided source. This may remain
+working context; do not create an administrative evidence ledger for a small
+task. Preserve the difference between established findings, interpretations,
+proposals, and open questions.
 
 Organize the narrative around what the work helps readers understand, rather than
 a sequence of technical steps or a tour of source files. Explain why the question
@@ -39,10 +41,17 @@ not become a list of caveats when the drafted claim is already precisely scoped.
 If the user wants an incomplete draft, mark any
 placeholders explicitly so they cannot be mistaken for findings.
 
-Before writing a substantial section, sketch the reader path: one line per
-paragraph giving its role and how it follows from the one before. The
-[review](review.md) compares the draft's reverse outline with this sketch. Keep the
-outline, sketch, and checks in working context and deliver the requested prose.
+Before writing a substantial section, plan the reader path: each passage's job,
+what readers already know, what it links to (whether immediately preceding or
+elsewhere in the paper), and which promises or outcomes it serves. When the
+`quill` CLI is available, validate `brief.json` and `plan.json` with
+`quill plan check` before generating prose. Compose in continuous sections
+rather than rigid one-sentence templates so sentence rhythm, emphasis, and
+multi-role sentences stay natural. The [review](review.md) compares an
+independent reconstruction of the draft against this intended plan. If drafting
+uncovers a stronger supported contribution, revisit the brief and opening rather
+than silently dropping obligations. Keep the outline, plan files, and checks in
+working context and deliver the requested prose.
 Apply the natural-prose checks while drafting, not only in revision: write the
 method and findings, not the process of checking them (U5, E1–E9). For a full
 manuscript, write the supported sections and explain material omissions. Apply the

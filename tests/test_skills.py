@@ -215,3 +215,25 @@ def test_built_wheel_contains_identical_skill(tmp_path):
         'assert not init_project(root).conflicts; assert validate_repo(root).ok',
         str(Path(wheel).resolve())], cwd=tmp_path, capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
+
+
+# Editing guardrails that releases 0.7.1 and 0.7.3 restored after they had been
+# dropped. A rewrite of the core must keep each one (wording may move, not vanish).
+CORE_GUARDRAILS = {
+    'no speculative objections': r'speculative objections or apologies to preempt',
+    'no catalogue of non-claims': r'catalogue of claims the paper never makes',
+    'implemented is not tested': r'implemented method and a tested method are different',
+    'polish does not authorize reframing': r'polishing\s+does not authorize reframing',
+    'proportionate review': r'paragraph\s+polish does not require a full-manuscript audit',
+    'no appended analyses or checklists': r'Do not append hypothetical analyses, a verification checklist',
+    'unneeded evidence is not an issue': r'Evidence\s+unnecessary to the claim being made is not',
+    'connectives can invent relations': r'Fluency does not repair',
+    'no checking narration': r'do not reproduce the checking in the text',
+}
+
+
+@pytest.mark.parametrize('name', sorted(CORE_GUARDRAILS))
+def test_core_keeps_restored_guardrails(name):
+    core = re.sub(r'\s+', ' ', (ROOT / 'skills/quill/SKILL.md').read_text())
+    pattern = re.sub(r'\\s\+|\\s', ' ', CORE_GUARDRAILS[name]).replace(' ', r'\s+')
+    assert re.search(pattern, core), name

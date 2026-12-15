@@ -220,6 +220,56 @@ tools and no hooks or MCP servers. Codex runs use a workspace-write sandbox and 
 the same thread; Codex has no subagent tool here, so its D and E arms test only
 the instructions and the CLI.
 
+## First-draft planning evaluation (Arms A / B / C)
+
+`plan_eval.py` runs a file-based three-arm comparison on disposable projects and
+freezes the **first draft** separately from any later repair cycle:
+
+- **A:** Released Quill: `skills/quill` exactly as committed at `v0.7.3`, exported
+  with `git archive` into the disposable project. Pass `--baseline-ref` to pin
+  another release; the run fails if the ref is missing rather than falling back
+  to the working tree. Each record stores the ref and commit in `skill_source`.
+- **B:** The working-tree skill with its compact audience-specific hierarchical
+  plan (`references/planning.md`), without executable CLI checks.
+- **C:** Same skill and plan with executable pre-draft checks
+  (`quill plan check`) and post-draft verification (`quill verify`) of a blind
+  reading and its separate plan alignment.
+
+A against B measures the whole skill change since the release: the planning
+reference and the revised core and references together, not planning alone.
+B against C isolates the executable checks, since both use the same skill.
+
+After each first draft is frozen, the runner (never the writer) checks it:
+
+- **Controller check, every arm:** `quill reader run` gives a fresh session only
+  the draft and the fixture's reader task; `quill align run` maps that reading
+  onto the fixture's own brief and plan; `quill verify` then reports whether the
+  main claims, planned qualifications, and source numbers survived. Because the
+  brief and plan are the fixture's, this measures what a new reader recovers in
+  the same way for all three arms.
+- **Writer check, arm C:** the same three steps against the `brief.json` and
+  `plan.json` the writer produced, plus `quill plan check` on them.
+
+The results go to each record and to `blind_key.json`, never to
+`blind_bundle.json`, since they would reveal which arm planned with the CLI.
+`--reading-host` runs the reader and comparer on a different host from the
+writer; `--no-draft-checks` skips both checks.
+
+```bash
+uv run python evals/plan_eval.py --dry-run --output /tmp/quill-plan-dry-run
+uv run python evals/plan_eval.py --host claude --arms A B C --output /tmp/quill-plan-eval
+```
+
+The runner withholds private grading fields and transfer answers from every
+prompt, records CLI events and elapsed time, generates diagnostic perturbations
+(deletion, evidence reversal, compression, reordering, topic substitution), and
+writes a randomized, concealed-label `blind_bundle.json` alongside a separate
+`blind_key.json` for grading against [rubrics/plan_eval.md](rubrics/plan_eval.md).
+The offline school-ranking development fixture lives in
+`evals/fixtures/school-ranking/` (leaving `cases.json` pinned at 44 cases).
+Use separate human readers for alternate versions of the same comprehension case
+before claiming improved human comprehension.
+
 ## Profile filesystem smoke test
 
 `host_memory.py` exercises the actual file tools and CLI in three fresh sessions:

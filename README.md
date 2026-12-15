@@ -161,8 +161,11 @@ The skill needs no CLI to write or edit. The `quill` CLI adds deterministic supp
 
 | Command | What it does |
 |---|---|
+| `quill plan check` / `schema` / `affected` | Checks executable reader briefs and argument plans before drafting, exports JSON Schemas, and computes reverse-dependency invalidation |
+| `quill verify DRAFT` / `reader run` / `align run` | Verifies exact UTF-8 spans, protected ranges, ordered numbers, and a blind reading mapped to the plan and its sources in a separate alignment step |
+| `quill handoff check DRAFT` | Enforces a controller-owned brief, verified draft bytes, and genuine blind readings (rejecting manual attestations and stale digests) |
 | `quill check FILE` | Flags style candidates for the review and, with `--baseline`, changed numbers, citations, and mathematics |
-| `quill review record` / `status` | Records which files passed the review and which changed since |
+| `quill review record` / `status` | Records manual review attestations and reports which files changed since |
 | `quill hook post-edit` / `stop` | Opt-in Claude Code hooks that make the review hard to skip |
 | `quill style changes` / `baseline` | Shows Quill your edits to text it wrote |
 | `quill new-paper`, `import-paper` | Sets up or imports a LaTeX manuscript without rewriting its sources |

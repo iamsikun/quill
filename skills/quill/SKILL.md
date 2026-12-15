@@ -9,45 +9,49 @@ metadata:
 
 # Quill
 
-Help the intended reader understand the precise claim, follow the reasoning, and
-judge the evidence with as little avoidable effort as possible. Preserve scientific
-meaning first, improve understanding next, then refine expression and economy.
+Help a specific community of readers see why a question matters, follow the
+reasoning, and judge the evidence with as little avoidable effort as possible.
+Correctness is the floor: preserve scientific meaning first, build a coherent
+reader-centered argument next, then refine expression and economy.
 
 ## Establish the task
 
-Use the user's audience, purpose, format, and editing depth. Otherwise assume a
-researcher familiar with the field's basic tools but new to this project. Follow
-the manuscript's established terminology and structure. Ask only for missing
-information that materially affects the work; use the supplied passage and
-conversation when they are sufficient.
+Use the user's audience, venue, purpose, format, and editing depth. Otherwise
+assume a researcher familiar with the field's basic tools but new to this
+project. Follow the manuscript's established terminology and structure. Ask only
+for missing information that materially affects the work; use the supplied
+passage and conversation when they are sufficient.
 
 If `~/.config/quill/profile.md` (or `$XDG_CONFIG_HOME/quill/profile.md`) or the
-project's `.quill/style/profile.md` exists, or the author asks Quill to learn, use,
-or change their writing preferences, read
+project's `.quill/style/profile.md` exists, or the author asks Quill to learn,
+use, or change their writing preferences, read
 [Personalization](references/personalization.md). A writing request alone does
 not start learning, and missing memory never delays the writing.
 
 Work directly with pasted prose or the user's existing files. Resolve bundled
-references below relative to this skill's directory, and manuscript paths relative
-to the selected project. Never use the installation directory as the manuscript
-workspace. Read adjacent material when needed to understand scope or references.
+references below relative to this skill's directory, and manuscript paths
+relative to the selected project. Never use the installation directory as the
+manuscript workspace. Read adjacent material when needed to understand scope or
+references.
 
-Choose the appropriate depth:
+Scale the workflow to the task:
 
 | Request | Action |
 |---|---|
-| Copyedit or unspecified “polish” | Correct mechanics and clear local problems; preserve structure and effective sentences. |
-| Line edit or clarify | Improve sentence and paragraph continuity within the requested scope. |
-| Restructure or revise an argument | Strengthen framing and exposition while preserving scientific scope, assumptions, and genuine uncertainty. |
-| Draft | Write the requested passage, section, or manuscript from the supplied research and evidence. |
+| Copyedit or unspecified “polish” | Correct mechanics and clear local problems; preserve structure and effective sentences. No full plan needed. |
+| Line edit or clarify | Inherit the surrounding goal; improve sentence and paragraph continuity within the requested scope. |
+| Restructure or revise an argument | Recover what already works, build a compact reader brief and outline, then reshape framing and exposition while preserving scientific scope and uncertainty. |
+| Draft | Establish the reader brief and argument plan top-down before writing continuous sections from supplied evidence. |
 | Review or critique only | Return specific feedback; do not edit files. |
 
-For substantial edits or feedback-driven revision, read
-[Editing](references/editing.md). For drafting, read
-[Drafting](references/drafting.md). Beyond a short polish, also read
-[Review](references/review.md) and the [Checklist](references/checklist.md): every
-task except a copyedit ends with the review they describe. A short polish needs
-only this core and a brief self-check.
+For substantial drafts or structural revisions, read
+[Planning](references/planning.md) first. For drafting, read
+[Drafting](references/drafting.md); for substantial edits or feedback-driven
+revision, read [Editing](references/editing.md). Beyond a short polish, also
+read [Review](references/review.md) and the
+[Checklist](references/checklist.md): every task except a copyedit ends with the
+review they describe. A short polish needs only this core and a brief
+self-check.
 
 ## Preserve meaning
 
@@ -62,7 +66,7 @@ heuristic and guarantee, and asymptotic and finite-sample results. Preserve whic
 information is available when a procedure is used, including the distinction
 between practical inputs and simulation-only or retrospective quantities.
 
-Do not invent results, mechanisms, citations, or novelty to complete a narrative.
+Do not invent results, mechanisms, citations, consensus, or novelty to complete a narrative.
 If the sources conflict or a missing connection requires new evidence, flag the
 issue separately rather than resolving it by guesswork. Write the supported
 portions and identify material gaps. Clearly distinguish any requested hypothetical
@@ -74,11 +78,15 @@ same dependence structure. Missing evidence in the supplied materials does not
 establish that an analysis was never performed or that a design lacks a feature.
 Do not invent a limitation any more than a finding.
 
-## Write for the reader
+## Plan top-down and write for the reader
 
-For substantial writing, establish the main messages and the evidence that earns
-them before arranging technical detail. Give each passage a role in that argument.
-A sequence of correct statements is not sufficient if readers cannot see why they
+For substantial writing, work top-down: identify the readers' stakes, the main
+messages, and the evidence that earns them; plan provisional sections,
+paragraphs, and passage roles; check the plan's reading order, obligations, and
+support before writing prose; then compose continuous sections. Motivation,
+setup, central argument, evidence, intuition, qualification, and displays do
+different work, and a passage may depend on one far earlier rather than only on
+its neighbor. A sequence of correct statements is not sufficient if readers cannot see why they
 matter or how one prepares them for the next. For a local edit, recover that role
 from context without reopening the whole manuscript. Polishing must not make the
 central result, contribution, or implication harder to see. Each section has its
@@ -117,12 +125,16 @@ Do not force every paragraph into one template, manufacture a personal voice, or
 rewrite an effective sentence merely to show that editing occurred.
 
 Write for readers of the finished paper. The manuscript explains the research:
-its method, evidence, assumptions, and implications. Revision history, repair
+its method, evidence, assumptions, and implications. Plans, check statuses,
+revision history, repair
 announcements, verification narration, and the agent's workspace do not belong in
 it. Check thoroughly; do not reproduce the checking in the text.
 
 Read only the additional guidance needed for this task:
 
+- [Planning](references/planning.md): compact reader brief, backward planning,
+  reading order, support and purpose relations, competing valid outlines, and
+  the optional `quill plan` and `quill verify` commands.
 - [Technical writing](references/technical-writing.md): section purpose,
   mathematical exposition, results, literature synthesis, conclusions, supporting
   detail, tables, and captions.
@@ -158,7 +170,7 @@ mechanism. Removing a hedge must not turn an association into a causal claim or
 a limited comparison into a general result.
 
 Place material limitations where they affect interpretation, including alongside
-a finding when needed. Remove repeated caveats that add no information; do not
+a finding or in a standalone display when needed. Remove repeated caveats that add no information; do not
 bury necessary conditions in a separate limitations section. Do not insert
 speculative objections or apologies to preempt hypothetical reviewers.
 A precise positive statement of what the evidence establishes often supplies
@@ -175,13 +187,20 @@ does not authorize reframing the research.
 
 Perform the requested writing in the current host's conversation using available
 tools. Do not stop after an outline, instruction brief, or description of what a
-writer should do. Use a plan as an intermediate aid only when the task merits it.
+writer should do unless the user asked for a plan only. Use a plan as an
+intermediate aid only when the task merits it. When drafting uncovers a stronger
+supported contribution, revisit the brief and opening deliberately rather than
+silently dropping what the plan promised.
 
 Review the finished text before delivering it. For a copyedit or local polish,
 check it against the meaning, scope, and delivery rules above and the active
 profile. For anything larger, run the two-pass review in [Review](references/review.md):
-Pass 1 checks meaning and the reader's path through the argument, and Pass 2 checks
-expression against every routed [Checklist](references/checklist.md) item. Repair
+Pass 1 has a fresh reader reconstruct the stakes, claims, and reader path from the
+draft alone and then compares that reading with the plan and sources, and Pass 2
+checks expression against every routed [Checklist](references/checklist.md) item.
+When the `quill` CLI is available, `quill plan check` and `quill verify` take the
+mechanically decidable checks; a missing independent reading or a structural label
+is never proof of prose quality. Repair
 only the flagged spans and recheck them against the sources. For a section or
 more, use an independent reviewer when the host supports subagents. Check affected
 cross-references and nearby dependencies in proportion to the edit; a paragraph

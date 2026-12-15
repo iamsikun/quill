@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "school-ranking-alt-combined-table",
+  "brief_id": "school-ranking-bias-vs-mae",
+  "brief_sha256": "b3ff320f29df6590261be48c03a3fe54072eac28ef842872fc751eb510bcc565",
+  "sections": [
+    {
+      "id": "opening_results_first",
+      "title": "Opening (Results First)",
+      "kind": "results",
+      "objective": "Open directly with the surprising divergence and stakes, backed by combined Table 1.",
+      "paragraphs": [
+        {
+          "id": "alt.p1",
+          "objective": "Present stakes and both resampling metrics from combined Table 1.",
+          "moves": [
+            {
+              "id": "alt.open_with_result",
+              "objective": "Open with the surprising divergence (signed bias down, MAE up) and why it affects metric choice.",
+              "roles": [
+                "motivation",
+                "problem",
+                "evidence"
+              ],
+              "requires": [
+                "value_added_ranking"
+              ],
+              "introduces": [
+                {
+                  "id": "metric_distinction",
+                  "status": "defined"
+                }
+              ],
+              "assumes": [
+                {
+                  "id": "resampling_regime",
+                  "setting": "500 resamples"
+                }
+              ],
+              "provides": [
+                "signed.change",
+                "absolute.change"
+              ],
+              "claims": [
+                "claim.signed_bias_drops",
+                "claim.mae_rises"
+              ],
+              "supports": [
+                {
+                  "claim_id": "claim.signed_bias_drops",
+                  "ground_type": "source",
+                  "source_bindings": [
+                    {
+                      "source_id": "src.combined_table",
+                      "units": "test-score SD",
+                      "setting": "500 resamples",
+                      "population": "top-ranked school",
+                      "qualifications": [
+                        "500 resamples"
+                      ],
+                      "context": "results"
+                    }
+                  ]
+                },
+                {
+                  "claim_id": "claim.mae_rises",
+                  "ground_type": "source",
+                  "source_bindings": [
+                    {
+                      "source_id": "src.combined_table",
+                      "units": "test-score SD",
+                      "setting": "500 resamples",
+                      "population": "top-ranked school",
+                      "qualifications": [
+                        "500 resamples"
+                      ],
+                      "context": "results"
+                    }
+                  ]
+                }
+              ],
+              "previews": [
+                {
+                  "id": "alt.why_compatible",
+                  "target": "compatible_changes",
+                  "allowed_resolutions": [
+                    "interpretation"
+                  ],
+                  "due": "before_end"
+                }
+              ],
+              "serves": [
+                "reader.choose_metric",
+                "specialist.choose_metric"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "theory_and_resolution",
+      "title": "Theoretical Scope and Resolution",
+      "kind": "results",
+      "objective": "Establish Proposition 3 scope and resolve the apparent conflict.",
+      "paragraphs": [
+        {
+          "id": "alt.p2",
+          "objective": "State Proposition 3 and explain compatibility via error cancellation.",
+          "moves": [
+            {
+              "id": "alt.prop3",
+              "objective": "Establish that Proposition 3 controls leading expected signed bias only.",
+              "roles": [
+                "central_argument",
+                "qualification"
+              ],
+              "requires": [
+                "metric_distinction"
+              ],
+              "provides": [
+                "theorem.scope"
+              ],
+              "claims": [
+                "claim.prop3_scope"
+              ],
+              "supports": [
+                {
+                  "claim_id": "claim.prop3_scope",
+                  "ground_type": "source",
+                  "source_bindings": [
+                    {
+                      "source_id": "src.prop3",
+                      "quantity": "expected signed bias leading term",
+                      "direction": "decrease",
+                      "qualifications": [
+                        "no general ordering of MAE"
+                      ],
+                      "context": "theory"
+                    }
+                  ]
+                }
+              ],
+              "serves": [
+                "alt.interpret"
+              ]
+            },
+            {
+              "id": "alt.interpret",
+              "objective": "Resolve why signed bias can fall while MAE rises without claiming a variance decomposition.",
+              "roles": [
+                "interpretation",
+                "intuition",
+                "central_argument",
+                "qualification"
+              ],
+              "requires": [
+                "theorem.scope",
+                "signed.change",
+                "absolute.change"
+              ],
+              "resolves": [
+                "alt.why_compatible"
+              ],
+              "provides": [
+                "compatible_changes"
+              ],
+              "explains": [
+                "metric_distinction",
+                "theorem.scope"
+              ],
+              "claims": [
+                "claim.bias_vs_mae_compatible"
+              ],
+              "supports": [
+                {
+                  "claim_id": "claim.bias_vs_mae_compatible",
+                  "ground_type": "derivation",
+                  "requires_all": [
+                    "claim.prop3_scope",
+                    "claim.signed_bias_drops",
+                    "claim.mae_rises"
+                  ]
+                }
+              ],
+              "qualifies": [
+                {
+                  "claim_id": "claim.bias_vs_mae_compatible",
+                  "qualification": "no variance decomposition supplied",
+                  "setting": "500 resamples"
+                }
+              ],
+              "serves": [
+                "reader.choose_metric",
+                "specialist.choose_metric"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

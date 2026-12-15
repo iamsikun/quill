@@ -1,0 +1,21 @@
+\section{Opening}
+Choosing an error measure for the top-ranked school determines which estimator a district should adopt: an estimator that removes systematic upward bias can still leave large school-level errors.
+
+Across 500 resamples, our bias correction reduces mean signed bias for the top-ranked school while mean absolute error rises slightly; Section~\ref{sec:results} compares both measures and resolves the apparent conflict.
+
+\section{Theory}
+Mean signed bias averages positive and negative errors across resamples, so opposite errors cancel; mean absolute error averages error magnitudes and does not allow cancellation.
+
+\begin{proposition}[Proposition 3]\label{prop:bias}
+Under the resampling regime, the correction removes the leading term of the expected signed bias of the top-ranked school's value-added estimate.
+\end{proposition}
+Proposition~\ref{prop:bias} concerns expected signed bias and supplies no general ordering of mean absolute error.
+
+\section{Results}\label{sec:results}
+Across 500 resamples, the correction reduces mean signed bias for the top-ranked school from 0.18 to 0.03 test-score SD, while mean absolute error rises from 0.21 to 0.23 test-score SD.
+
+Both changes are compatible with Proposition~\ref{prop:bias}: because opposite signed errors can cancel in an average, lowering expected signed bias does not bound mean absolute error, and no variance decomposition is supplied to attribute the rise.
+
+\begin{table}[t]
+\caption{Resampling errors for the top-ranked school (500 resamples, test-score SD). Mean signed bias falls from 0.18 to 0.03 SD; mean absolute error rises from 0.21 to 0.23 SD. Proposition 3 addresses expected signed bias only and does not order mean absolute error.}
+\end{table}

@@ -16,6 +16,7 @@ from .validate import validate_repo
 from .doctor import diagnose, format_diagnosis
 from .style_cli import add_parser as add_style_parser
 from .review_cli import add_parsers as add_review_parsers
+from .plan_cli import add_parsers as add_plan_parsers
 
 
 def _repo_root() -> Path:
@@ -212,6 +213,7 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
     add_style_parser(subparsers)
     add_review_parsers(subparsers)
+    add_plan_parsers(subparsers)
 
     skill_parser = subparsers.add_parser(
         "skill", help="Copy the writing skill into a project (or user folder) without auto-updates")

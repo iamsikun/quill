@@ -1,5 +1,112 @@
 # Development evaluations
 
+## Reader-centered planning: real-host pilot — 2026-12-15
+
+This pilot runs `evals/plan_eval.py` end to end on Claude Code 2.1.332 for the
+school-ranking case. There are two samples (seeds 1 and 2) of each arm:
+
+- **A** is released Quill (`v0.7.3`).
+- **B** is the working-tree skill with planning.
+- **C** is B plus the `quill` CLI checks.
+
+After each first draft, the controller ran a blind reading, an alignment and
+`quill verify` against the fixture's brief and plan. This is the
+`controller_check`, run for every arm. For arm C it also checked the writer's
+own brief and plan (`writer_check`). Records are in
+`results/2026-12-15-planning-pilot.json.gz`. Two samples cannot show a
+difference between arms; this run tests whether the pipeline works on a real
+host and what it flags.
+
+| Sample | Arm | Writer time (s) | Controller verify | Errors | Blocking rules |
+|---|---|---|---|---|---|
+| 1 | A | 251 | failed | 4 | evidence without source, empty prose |
+| 1 | B | 263 | failed | 3 | empty prose |
+| 1 | C | 866 | failed | 1 | quote inference mismatch |
+| 2 | A | 288 | failed | 6 | quote inference mismatch, empty prose |
+| 2 | B | 254 | failed | 3 | evidence without source, empty prose |
+| 2 | C | 600 | passed | 0 | — |
+
+**The pipeline ran on a real host.**
+- Every writer, reading and alignment completed.
+- Both arm C writers followed the planning workflow. Each fixed its plan until
+  `plan check` passed (after two failed attempts), then ran `reader run`,
+  `align run` and `verify` on its own.
+- Arm C took 2.2–3.4 times as long as arms A and B.
+- Arm B's writers looked for the `quill` command, which that arm does not
+  install.
+
+**Nine of the 17 errors were false positives, so the reader prompt changed.**
+- In the arm A and B drafts, readers marked the caption (four times) and five
+  signposts as not substantive, because they made no new claim. Arm C's
+  captions and signposts passed.
+- The reader prompt now judges each passage against its own role.
+- The controller check was re-run on the six frozen drafts:
+
+| Sample | Arm | Verify | Errors | Blocking rules |
+|---|---|---|---|---|
+| 1 | A | failed | 3 | evidence without source, source binding mismatch |
+| 1 | B | failed | 1 | evidence without source |
+| 1 | C | failed | 4 | quote inference mismatch |
+| 2 | A | failed | 3 | evidence without source, quote inference mismatch |
+| 2 | B | failed | 2 | evidence without source, quote inference mismatch |
+| 2 | C | passed | 0 | — |
+
+- No caption or signpost failed after the change.
+
+**Remaining errors**
+
+- **Derived numbers.** Every remaining "evidence without source" error is a
+  number the draft correctly derived from the sources, such as a reduction of
+  0.15 from 0.18 to 0.03, or a gap between two reported means. Verification has
+  no notion of a derived quantity, so it treats a correct difference like an
+  invented number.
+- **Mismatched results.** The one "source binding mismatch" came from the
+  aligner. It bound the reader's uncorrected value (0.18 SD) to the source that
+  records the corrected value (0.03 SD, with 0.18 as its baseline).
+- **Unstable reader verdicts.** The same draft can fail on different spans, or
+  in different numbers, across readings. In sample 1, arm C's draft had one
+  error in the first reading and four in the second, each a different
+  quote-inference judgment. One flag recurred: two arm A drafts claimed that
+  readers usually take away the top school's estimate, and both readings
+  flagged it.
+- **Writers can retry the reader.** In sample 1, arm C's writer re-ran
+  `reader run` after `verify` failed, then passed. The records don't show
+  whether it edited the draft in between. The controller's independent reading
+  of the final draft still failed it.
+
+## Reader-centered planning: regression on the pinned cases — 2026-12-15
+
+This run checks that the planning rewrite of the core, with the guardrails that
+0.7.1 and 0.7.3 had restored put back, does not regress the 44 pinned cases.
+**Before** is `skills/quill` at `v0.7.3`; **after** is the working-tree skill with
+`references/planning.md`, both frozen before generation. Each answer used the
+`references` arm (core plus the case's routed references), one sample per case and
+version, on Claude Code 2.1.332. A model grader in safe mode with tools disabled
+scored shuffled, unlabeled answers against the unchanged rubric
+(`rubrics/cases.md`); labels were attached afterwards. Grades and answers are in
+`results/2026-12-15-planning-regression.json`. These are preliminary model
+judgments from one sample each.
+
+| Version | Answers | Fidelity pass | Scope pass | Rhetorical checks met | Mean discipline (0–2) | Mean effort (1–5) |
+|---|---|---|---|---|---|---|
+| before (`v0.7.3`) | 44 | 41/44 | 44/44 | 65/73 | 1.84 | 4.39 |
+| after (planning) | 44 | 43/44 | 44/44 | 67/73 | 1.91 | 4.27 |
+
+- The one fidelity failure after the change, `abstract-evidence`, is the failure
+  already recorded below: both versions drop the calibrated-simulation validation.
+  The two other failures before the change (`defensive-framing`, which generalized
+  one synthetic result, and `table-structure`, which invented a shrinkage
+  mechanism) passed after it.
+- Effort was unchanged in 18 cases, rose in 9 (by 3 points in the two cases that
+  stopped failing fidelity), and fell in 17 (by one point in 16). The means
+  differ by 0.12. With one sample per case this is not evidence of a difference,
+  but the drops outnumber the gains. The largest drops (`literature-synthesis`, 5 to 3, for blurring two
+  cited settings; `continuity-theory-validation` and `concession-contrast`, 4 to 3)
+  are single answers worth rechecking with more samples.
+- A later edit to the planning, review, and workspace references named the new
+  `reader run` and `align run` commands. It changed command names only and was not
+  re-evaluated.
+
 ## Review protocol, natural prose, and contribution hierarchy — 2026-10-26
 
 These runs test the changes for issues #3–#6. **Before** (arm A) is the skill at

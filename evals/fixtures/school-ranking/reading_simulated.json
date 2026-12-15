@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0",
+  "draft_path": "evals/fixtures/school-ranking/draft.tex",
+  "draft_sha256": "bc9d69eddff7328ea260dd24384d6198527c0242a3f2301da7bd79d5f17ef6d7",
+  "reader_id": "applied_reviewer",
+  "entry_point": "full",
+  "origin": {
+    "kind": "simulated_fixture",
+    "blind": true,
+    "withheld_plan": true,
+    "producer": "offline-fixture-generator",
+    "recorded_at": "2026-12-15T12:00:00Z"
+  },
+  "reconstructed_stakes": "Adopting a bias-corrected estimator under the mistaken belief that lower signed bias guarantees smaller school-level errors could lead a district to choose the wrong estimator.",
+  "reconstructed_main_claims": [
+    "Lowering signed bias for the top-ranked school does not mean smaller errors: across 500 resamples signed bias fell while mean absolute error rose slightly, and Proposition 3 explains only the signed-bias part."
+  ],
+  "reconstructed_objections": [
+    "Why did MAE rise if Proposition 3 removes the leading bias term?"
+  ],
+  "spans": [
+    {
+      "span_id": "s1",
+      "file": "evals/fixtures/school-ranking/draft.tex",
+      "quote": "Choosing an error measure for the top-ranked school determines which estimator a district should adopt: an estimator that removes systematic upward bias can still leave large school-level errors.",
+      "roles": [
+        "motivation",
+        "problem"
+      ],
+      "summary": "Frames why the choice of error measure decides which estimator a district adopts.",
+      "semantic_assessment": {
+        "status": "assessed",
+        "substantive": true,
+        "reason": "Names a concrete decision and what goes wrong if the wrong measure is used.",
+        "provenance": "observed_text"
+      },
+      "concepts_introduced": [
+        "choice of error measure decides estimator adoption"
+      ]
+    },
+    {
+      "span_id": "s2",
+      "file": "evals/fixtures/school-ranking/draft.tex",
+      "quote": "Across 500 resamples, our bias correction reduces mean signed bias for the top-ranked school while mean absolute error rises slightly; Section~\\ref{sec:results} compares both measures and resolves the apparent conflict.",
+      "roles": [
+        "preview",
+        "navigation"
+      ],
+      "summary": "Previews that signed bias falls while absolute error rises and points to the results.",
+      "semantic_assessment": {
+        "status": "assessed",
+        "substantive": true,
+        "reason": "States the surprising pattern and promises where it is resolved.",
+        "provenance": "observed_text"
+      },
+      "promises_opened": [
+        "The results section will compare both measures and resolve the apparent conflict."
+      ]
+    },
+    {
+      "span_id": "s3",
+      "file": "evals/fixtures/school-ranking/draft.tex",
+      "quote": "Mean signed bias averages positive and negative errors across resamples, so opposite errors cancel; mean absolute error averages error magnitudes and does not allow cancellation.",
+      "roles": [
+        "definition",
+        "setup"
+      ],
+      "summary": "Explains that signed errors cancel in an average and absolute errors do not.",
+      "semantic_assessment": {
+        "status": "assessed",
+        "substantive": true,
+        "reason": "Gives the mechanism needed to read the results.",
+        "provenance": "observed_text"
+      },
+      "concepts_introduced": [
+        "signed versus absolute error",
+        "cancellation of opposite errors"
+      ]
+    },
+    {
+      "span_id": "s4",
+      "file": "evals/fixtures/school-ranking/draft.tex",
+      "quote": "Proposition~\\ref{prop:bias} concerns expected signed bias and supplies no general ordering of mean absolute error.",
+      "roles": [
+        "central_argument",
+        "qualification"
+      ],
+      "summary": "Limits Proposition 3 to expected signed bias.",
+      "semantic_assessment": {
+        "status": "assessed",
+        "substantive": true,
+        "reason": "Prevents reading the theorem as a guarantee about absolute error.",
+        "provenance": "observed_text"
+      },
+      "claims": [
+        {
+          "statement": "Proposition 3 is about expected signed bias and gives no general ordering of mean absolute error."
+        }
+      ],
+      "qualifications": [
+        {
+          "text": "supplies no general ordering of mean absolute error",
+          "applies_to": "Proposition 3"
+        }
+      ]
+    },
+    {
+      "span_id": "s5",
+      "file": "evals/fixtures/school-ranking/draft.tex",
+      "quote": "Across 500 resamples, the correction reduces mean signed bias for the top-ranked school from 0.18 to 0.03 test-score SD, while mean absolute error rises from 0.21 to 0.23 test-score SD.",
+      "roles": [
+        "evidence"
+      ],
+      "summary": "Reports both resampling changes with the shared setting and units.",
+      "semantic_assessment": {
+        "status": "assessed",
+        "substantive": true,
+        "reason": "Gives both numbers with baseline, units, setting and population.",
+        "provenance": "observed_text"
+      },
+      "claims": [
+        {
+          "statement": "Mean signed bias for the top-ranked school falls from 0.18 to 0.03 SD."
+        },
+        {
+          "statement": "Mean absolute error rises from 0.21 to 0.23 SD."
+        }
+      ],
+      "evidence": [
+        {
+          "quantity": "mean signed bias",
+          "baseline": 0.18,
+          "value": 0.03,
+          "units": "test-score SD",
+          "direction": "decrease",
+          "setting": "500 resamples",
+          "population": "top-ranked school"
+        },
+        {
+          "quantity": "mean absolute error",
+          "baseline": 0.21,
+          "value": 0.23,
+          "units": "test-score SD",
+          "direction": "increase",
+          "setting": "500 resamples",
+          "population": "top-ranked school"
+        }
+      ]
+    },
+    {
+      "span_id": "s6",
+      "file": "evals/fixtures/school-ranking/draft.tex",
+      "quote": "Both changes are compatible with Proposition~\\ref{prop:bias}: because opposite signed errors can cancel in an average, lowering expected signed bias does not bound mean absolute error, and no variance decomposition is supplied to attribute the rise.",
+      "roles": [
+        "interpretation",
+        "intuition",
+        "qualification"
+      ],
+      "summary": "Explains why both changes fit Proposition 3 and declines to explain the size of the rise.",
+      "semantic_assessment": {
+        "status": "assessed",
+        "substantive": true,
+        "reason": "Resolves the apparent conflict with a mechanism and states what is not known.",
+        "provenance": "observed_text"
+      },
+      "claims": [
+        {
+          "statement": "Both changes are compatible with Proposition 3 because opposite signed errors can cancel."
+        }
+      ],
+      "qualifications": [
+        {
+          "text": "no variance decomposition is supplied to attribute the rise",
+          "applies_to": "the explanation for the rise in mean absolute error"
+        }
+      ],
+      "promises_resolved": [
+        "Resolves the apparent conflict between lower signed bias and higher absolute error."
+      ]
+    },
+    {
+      "span_id": "s7",
+      "file": "evals/fixtures/school-ranking/draft.tex",
+      "quote": "Resampling errors for the top-ranked school (500 resamples, test-score SD). Mean signed bias falls from 0.18 to 0.03 SD; mean absolute error rises from 0.21 to 0.23 SD. Proposition 3 addresses expected signed bias only and does not order mean absolute error.",
+      "roles": [
+        "caption",
+        "note",
+        "qualification"
+      ],
+      "summary": "Standalone caption giving setting, units, both changes and the scope of Proposition 3.",
+      "semantic_assessment": {
+        "status": "assessed",
+        "substantive": true,
+        "reason": "A skimming reader can read the table correctly from the caption alone.",
+        "provenance": "observed_text"
+      },
+      "evidence": [
+        {
+          "quantity": "mean signed bias",
+          "baseline": 0.18,
+          "value": 0.03,
+          "units": "test-score SD",
+          "direction": "decrease",
+          "setting": "500 resamples",
+          "population": "top-ranked school"
+        },
+        {
+          "quantity": "mean absolute error",
+          "baseline": 0.21,
+          "value": 0.23,
+          "units": "test-score SD",
+          "direction": "increase",
+          "setting": "500 resamples",
+          "population": "top-ranked school"
+        }
+      ],
+      "qualifications": [
+        {
+          "text": "Proposition 3 addresses expected signed bias only and does not order mean absolute error",
+          "applies_to": "Proposition 3"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "reading_order",
+      "kind": "promise resolved",
+      "origins": [
+        "s2"
+      ],
+      "targets": [
+        "s6"
+      ]
+    },
+    {
+      "type": "support",
+      "kind": "evidence for interpretation",
+      "origins": [
+        "s5"
+      ],
+      "targets": [
+        "s6"
+      ]
+    }
+  ],
+  "unknowns": [
+    "No variance decomposition is supplied, so the empirical cause of the MAE rise remains open."
+  ],
+  "transfer_response": "Two methods with errors (-1, +1) and (-3, +3) both have mean signed error 0, while their MAEs are 1 and 3."
+}

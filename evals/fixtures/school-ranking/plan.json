@@ -1,0 +1,352 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "school-ranking-canonical-v1",
+  "brief_id": "school-ranking-bias-vs-mae",
+  "brief_sha256": "b3ff320f29df6590261be48c03a3fe54072eac28ef842872fc751eb510bcc565",
+  "sections": [
+    {
+      "id": "opening",
+      "title": "Opening",
+      "kind": "introduction",
+      "objective": "Establish why error-metric choice matters and preview the surprising divergence.",
+      "provisional_paragraphs": 2,
+      "paragraphs": [
+        {
+          "id": "opening.p1",
+          "objective": "Make the choice of error measure consequential for evaluating the selected school.",
+          "moves": [
+            {
+              "id": "opening.stakes",
+              "objective": "Show that choosing an error metric governs whether a bias correction meets a district's objective.",
+              "roles": [
+                "motivation",
+                "problem"
+              ],
+              "requires": [
+                "value_added_ranking"
+              ],
+              "introduces": [
+                {
+                  "id": "metric_choice_stakes",
+                  "status": "established"
+                }
+              ],
+              "serves": [
+                "reader.choose_metric",
+                "specialist.choose_metric"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opening.p2",
+          "objective": "Preview the surprising divergence and promise the comparison.",
+          "moves": [
+            {
+              "id": "opening.preview",
+              "objective": "Preview lower signed bias alongside higher MAE and promise a later comparison and reconciliation.",
+              "roles": [
+                "preview",
+                "navigation"
+              ],
+              "requires": [
+                "metric_choice_stakes"
+              ],
+              "previews": [
+                {
+                  "id": "opening.apparent_conflict",
+                  "target": "compatible_changes",
+                  "allowed_resolutions": [
+                    "interpretation",
+                    "evidence"
+                  ],
+                  "due": "section:results"
+                }
+              ],
+              "serves": [
+                "reader.choose_metric",
+                "specialist.choose_metric"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "theory",
+      "title": "Theory",
+      "kind": "theory",
+      "objective": "Distinguish signed vs absolute error and establish what Proposition 3 controls.",
+      "provisional_paragraphs": 2,
+      "paragraphs": [
+        {
+          "id": "theory.p3",
+          "objective": "Distinguish signed and absolute error where the audience needs the distinction.",
+          "moves": [
+            {
+              "id": "theory.metric_distinction",
+              "objective": "Define signed bias (allows cancellation) vs mean absolute error (averages magnitudes).",
+              "roles": [
+                "definition",
+                "setup"
+              ],
+              "requires": [
+                "value_added_ranking"
+              ],
+              "introduces": [
+                {
+                  "id": "metric_distinction",
+                  "status": "defined"
+                }
+              ],
+              "serves": [
+                "theory.prop3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "theory.p4",
+          "objective": "Establish precisely what Proposition 3 controls.",
+          "moves": [
+            {
+              "id": "theory.prop3",
+              "objective": "State Proposition 3 and clarify that it bounds leading expected signed bias, not MAE.",
+              "roles": [
+                "central_argument",
+                "qualification"
+              ],
+              "requires": [
+                "metric_distinction"
+              ],
+              "assumes": [
+                {
+                  "id": "resampling_regime",
+                  "setting": "500 resamples"
+                }
+              ],
+              "provides": [
+                "theorem.scope"
+              ],
+              "claims": [
+                "claim.prop3_scope"
+              ],
+              "supports": [
+                {
+                  "claim_id": "claim.prop3_scope",
+                  "ground_type": "source",
+                  "source_bindings": [
+                    {
+                      "source_id": "src.prop3",
+                      "quantity": "expected signed bias leading term",
+                      "direction": "decrease",
+                      "qualifications": [
+                        "no general ordering of MAE"
+                      ],
+                      "context": "theory"
+                    }
+                  ]
+                }
+              ],
+              "qualifies": [
+                {
+                  "claim_id": "claim.bias_vs_mae_compatible",
+                  "qualification": "no general ordering of MAE",
+                  "setting": "500 resamples",
+                  "entry_points": [
+                    "table_note"
+                  ]
+                }
+              ],
+              "serves": [
+                "results.interpret"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "title": "Results",
+      "kind": "results",
+      "objective": "Report both resampling changes and resolve the apparent conflict.",
+      "provisional_paragraphs": 2,
+      "paragraphs": [
+        {
+          "id": "results.p5",
+          "objective": "Report both changes with shared resampling context and units.",
+          "moves": [
+            {
+              "id": "results.evidence",
+              "objective": "Report mean signed bias drop (0.18 to 0.03 SD) and MAE rise (0.21 to 0.23 SD) across 500 resamples.",
+              "roles": [
+                "evidence"
+              ],
+              "requires": [
+                "metric_distinction",
+                "resampling_regime"
+              ],
+              "provides": [
+                "signed.change",
+                "absolute.change"
+              ],
+              "claims": [
+                "claim.signed_bias_drops",
+                "claim.mae_rises"
+              ],
+              "supports": [
+                {
+                  "claim_id": "claim.signed_bias_drops",
+                  "ground_type": "source",
+                  "source_bindings": [
+                    {
+                      "source_id": "src.resample_signed_bias",
+                      "quantity": "mean signed bias",
+                      "baseline": 0.18,
+                      "value": 0.03,
+                      "units": "test-score SD",
+                      "direction": "decrease",
+                      "setting": "500 resamples",
+                      "population": "top-ranked school",
+                      "qualifications": [
+                        "500 resamples"
+                      ],
+                      "context": "results"
+                    }
+                  ]
+                },
+                {
+                  "claim_id": "claim.mae_rises",
+                  "ground_type": "source",
+                  "source_bindings": [
+                    {
+                      "source_id": "src.resample_mae",
+                      "quantity": "mean absolute error",
+                      "baseline": 0.21,
+                      "value": 0.23,
+                      "units": "test-score SD",
+                      "direction": "increase",
+                      "setting": "500 resamples",
+                      "population": "top-ranked school",
+                      "qualifications": [
+                        "500 resamples"
+                      ],
+                      "context": "results"
+                    }
+                  ]
+                }
+              ],
+              "serves": [
+                "results.interpret"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "results.p6",
+          "objective": "Resolve the apparent conflict and establish what can be concluded.",
+          "moves": [
+            {
+              "id": "results.interpret",
+              "objective": "Explain why both observations can hold under the theorem.",
+              "roles": [
+                "interpretation",
+                "intuition",
+                "central_argument",
+                "qualification"
+              ],
+              "requires": [
+                "theorem.scope",
+                "signed.change",
+                "absolute.change"
+              ],
+              "resolves": [
+                "opening.apparent_conflict"
+              ],
+              "provides": [
+                "compatible_changes"
+              ],
+              "explains": [
+                "metric_distinction",
+                "theorem.scope"
+              ],
+              "claims": [
+                "claim.bias_vs_mae_compatible"
+              ],
+              "supports": [
+                {
+                  "claim_id": "claim.bias_vs_mae_compatible",
+                  "ground_type": "derivation",
+                  "requires_all": [
+                    "claim.prop3_scope",
+                    "claim.signed_bias_drops",
+                    "claim.mae_rises"
+                  ]
+                }
+              ],
+              "qualifies": [
+                {
+                  "claim_id": "claim.bias_vs_mae_compatible",
+                  "qualification": "no variance decomposition supplied",
+                  "setting": "500 resamples"
+                }
+              ],
+              "serves": [
+                "reader.choose_metric",
+                "specialist.choose_metric"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table_note",
+      "title": "Table 1 note",
+      "kind": "display",
+      "objective": "State the setting, scale, and metric labels needed to interpret the table alone.",
+      "independent_entry": true,
+      "paragraphs": [
+        {
+          "id": "table_note.p1",
+          "objective": "Provide self-contained resampling context, units, and Proposition 3 scope.",
+          "moves": [
+            {
+              "id": "table_note.caption",
+              "objective": "State 500 resamples, test-score SD, both metrics, and Proposition 3 scope locally.",
+              "roles": [
+                "caption",
+                "note",
+                "qualification"
+              ],
+              "local_context": [
+                "resampling_regime",
+                "metric_distinction",
+                "test_score_sd_units"
+              ],
+              "requires": [
+                "resampling_regime",
+                "metric_distinction"
+              ],
+              "qualifies": [
+                {
+                  "claim_id": "claim.bias_vs_mae_compatible",
+                  "qualification": "no general ordering of MAE",
+                  "setting": "500 resamples",
+                  "entry_points": [
+                    "table_note"
+                  ]
+                }
+              ],
+              "serves": [
+                "reader.choose_metric",
+                "specialist.choose_metric"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0",
+  "brief_id": "school-ranking-bias-vs-mae",
+  "revision": 1,
+  "scope": {
+    "mode": "draft",
+    "files": [
+      "evals/fixtures/school-ranking/draft.tex"
+    ],
+    "protected_ranges": [
+      {
+        "file": "evals/fixtures/school-ranking/draft.tex",
+        "start_byte": 633,
+        "end_byte": 848,
+        "quote": "\\begin{proposition}[Proposition 3]\\label{prop:bias}\nUnder the resampling regime, the correction removes the leading term of the expected signed bias of the top-ranked school's value-added estimate.\n\\end{proposition}",
+        "sha256": "15a7fa614de2cd80b99ab0ea4e5748452abdaf3d688fc5774c65f1c4ada7883b",
+        "reason": "Verbatim Proposition 3 statement"
+      }
+    ]
+  },
+  "readers": [
+    {
+      "id": "applied_reviewer",
+      "name": "Applied policy reviewer",
+      "task": "Decide what the bias correction actually improves for the top-ranked school.",
+      "prior_knowledge": [
+        "value_added_ranking"
+      ],
+      "current_view": "May assume lower signed bias implies smaller individual estimation errors.",
+      "problem": "Choosing an error measure determines whether a bias correction serves a district's evaluation objective.",
+      "stakes": "Treating lower signed bias as smaller individual error risks adopting a method for an objective the study does not support.",
+      "desired_change": "Distinguish expected signed bias from mean absolute error and see why both empirical changes fit Proposition 3.",
+      "plausible_objection": "Why would mean absolute error rise if Proposition 3 removes the leading bias term?",
+      "transfer_question": "Can two methods share mean signed error 0 while having different mean absolute errors?",
+      "provenance": "working_hypothesis"
+    },
+    {
+      "id": "specialist_reviewer",
+      "name": "Econometrics specialist reviewer",
+      "task": "Verify theoretical scope and empirical consistency for the top-ranked school.",
+      "prior_knowledge": [
+        "value_added_ranking",
+        "metric_distinction"
+      ],
+      "current_view": "Knows signed bias differs from MAE; checks whether Proposition 3 is accurately scoped.",
+      "problem": "Ensure the empirical MAE increase is reconciled with Proposition 3 without inventing a variance decomposition.",
+      "stakes": "Overstating Proposition 3 or fabricating a variance explanation would undermine the paper's methodological credibility.",
+      "desired_change": "Confirm Proposition 3 bounds only leading expected signed bias and both resampling changes are reported accurately.",
+      "plausible_objection": "Does the paper improperly claim a variance increase without supplying a decomposition?",
+      "transfer_question": "Why does selecting the maximum of two noisy ads with independent vs perfectly shared errors yield different selection bias?",
+      "provenance": "working_hypothesis"
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "reader.choose_metric",
+      "reader_id": "applied_reviewer",
+      "description": "Applied reviewer understands why signed bias fell while MAE rose and what the correction supports.",
+      "mandatory": true,
+      "required_concepts": [
+        "compatible_changes"
+      ],
+      "required_claims": [
+        "claim.bias_vs_mae_compatible"
+      ]
+    },
+    {
+      "id": "specialist.choose_metric",
+      "reader_id": "specialist_reviewer",
+      "description": "Specialist confirms Proposition 3 scope and resampling evidence without invented decompositions.",
+      "mandatory": true,
+      "required_concepts": [
+        "compatible_changes"
+      ],
+      "required_claims": [
+        "claim.bias_vs_mae_compatible"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src.resample_signed_bias",
+      "locator": "resampling_summary:row_signed_bias",
+      "quantity": "mean signed bias",
+      "baseline": 0.18,
+      "value": 0.03,
+      "units": "test-score SD",
+      "comparison": "uncorrected vs corrected",
+      "setting": "500 resamples",
+      "population": "top-ranked school",
+      "aggregation": "mean across resamples",
+      "direction": "decrease",
+      "qualifications": [
+        "500 resamples"
+      ],
+      "permitted_contexts": [
+        "results",
+        "table_note"
+      ],
+      "provenance": "supplied_fact"
+    },
+    {
+      "id": "src.resample_mae",
+      "locator": "resampling_summary:row_mae",
+      "quantity": "mean absolute error",
+      "baseline": 0.21,
+      "value": 0.23,
+      "units": "test-score SD",
+      "comparison": "uncorrected vs corrected",
+      "setting": "500 resamples",
+      "population": "top-ranked school",
+      "aggregation": "mean across resamples",
+      "direction": "increase",
+      "qualifications": [
+        "500 resamples"
+      ],
+      "permitted_contexts": [
+        "results",
+        "table_note"
+      ],
+      "provenance": "supplied_fact"
+    },
+    {
+      "id": "src.combined_table",
+      "locator": "table_1:combined_resampling_metrics",
+      "quantity": "signed bias and mean absolute error",
+      "units": "test-score SD",
+      "setting": "500 resamples",
+      "population": "top-ranked school",
+      "qualifications": [
+        "500 resamples"
+      ],
+      "permitted_contexts": [
+        "results",
+        "table_note"
+      ],
+      "provenance": "supplied_fact"
+    },
+    {
+      "id": "src.prop3",
+      "locator": "theory:proposition_3",
+      "quantity": "expected signed bias leading term",
+      "direction": "decrease",
+      "qualifications": [
+        "no general ordering of MAE"
+      ],
+      "permitted_contexts": [
+        "theory",
+        "results",
+        "table_note"
+      ],
+      "provenance": "supplied_fact"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim.signed_bias_drops",
+      "priority": "supporting",
+      "statement": "Mean signed bias for the top-ranked school falls from 0.18 to 0.03 test-score SD across 500 resamples.",
+      "conditions": [
+        "500 resamples"
+      ],
+      "allowed_sources": [
+        "src.resample_signed_bias",
+        "src.combined_table"
+      ],
+      "provenance": "supplied_fact"
+    },
+    {
+      "id": "claim.mae_rises",
+      "priority": "supporting",
+      "statement": "Mean absolute error for the top-ranked school rises from 0.21 to 0.23 test-score SD across 500 resamples.",
+      "conditions": [
+        "500 resamples"
+      ],
+      "allowed_sources": [
+        "src.resample_mae",
+        "src.combined_table"
+      ],
+      "provenance": "supplied_fact"
+    },
+    {
+      "id": "claim.prop3_scope",
+      "priority": "supporting",
+      "statement": "Proposition 3 removes the leading term of expected signed bias and supplies no general ordering of MAE.",
+      "conditions": [
+        "no general ordering of MAE"
+      ],
+      "allowed_sources": [
+        "src.prop3"
+      ],
+      "provenance": "supplied_fact"
+    },
+    {
+      "id": "claim.bias_vs_mae_compatible",
+      "priority": "main",
+      "statement": "Lower mean signed bias (0.18 to 0.03 SD) and higher MAE (0.21 to 0.23 SD) are compatible under Proposition 3 without claiming an unmeasured variance decomposition.",
+      "conditions": [
+        "500 resamples",
+        "no general ordering of MAE",
+        "no variance decomposition supplied"
+      ],
+      "required_in_sections": [
+        "results"
+      ],
+      "provenance": "supplied_fact"
+    }
+  ],
+  "requirements": {
+    "policy_version": "1.0",
+    "allow_open_questions": false,
+    "require_independent_reading": true
+  },
+  "assumptions_provenance": [
+    {
+      "statement": "Applied reviewers may conflate lower signed bias with lower per-school error.",
+      "provenance": "working_hypothesis"
+    },
+    {
+      "statement": "No variance estimates or decompositions were supplied.",
+      "provenance": "supplied_fact"
+    }
+  ]
+}

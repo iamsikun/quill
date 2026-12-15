@@ -42,7 +42,8 @@ class ReviewStore:
         target = self.record_path(relative)
         target.parent.mkdir(parents=True, exist_ok=True)
         history = json.loads(target.read_text()).get('history', []) if target.is_file() else []
-        entry = {'sha256': digest, 'recorded_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+        entry = {'record_kind': 'attestation', 'sha256': digest,
+                 'recorded_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
                  'quill_version': __version__, 'summary': summary, 'findings': findings}
         history.append(entry)
         atomic_write(target, (json.dumps({'file': relative, **entry, 'history': history}, indent=2) + '\n').encode())
@@ -67,6 +68,7 @@ class ReviewStore:
                 data = json.loads(record.read_text())
                 fresh = hashlib.sha256(current.read_bytes()).hexdigest() == data['sha256']
                 result[relative] = {'state': 'current' if fresh else 'stale',
+                                    'record_kind': data.get('record_kind', 'attestation'),
                                     'recorded_at': data['recorded_at']}
         return result
 

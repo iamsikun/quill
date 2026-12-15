@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "draft_sha256": "bc9d69eddff7328ea260dd24384d6198527c0242a3f2301da7bd79d5f17ef6d7",
+  "reading_digest": "a6118ead42d704cfbe8d9099fad8335c37ccea7bd59248a0f2dfb45d102ce577",
+  "brief_id": "school-ranking-bias-vs-mae",
+  "plan_id": "school-ranking-canonical-v1",
+  "origin": {
+    "kind": "simulated_fixture",
+    "producer": "offline-fixture-generator",
+    "recorded_at": "2026-12-15T12:05:00Z"
+  },
+  "moves": [
+    {
+      "move_id": "opening.stakes",
+      "span_ids": [
+        "s1"
+      ],
+      "confidence": "aligned"
+    },
+    {
+      "move_id": "opening.preview",
+      "span_ids": [
+        "s2"
+      ],
+      "confidence": "aligned"
+    },
+    {
+      "move_id": "theory.metric_distinction",
+      "span_ids": [
+        "s3"
+      ],
+      "confidence": "aligned"
+    },
+    {
+      "move_id": "theory.prop3",
+      "span_ids": [
+        "s4"
+      ],
+      "confidence": "aligned"
+    },
+    {
+      "move_id": "results.evidence",
+      "span_ids": [
+        "s5"
+      ],
+      "confidence": "aligned"
+    },
+    {
+      "move_id": "results.interpret",
+      "span_ids": [
+        "s6"
+      ],
+      "confidence": "aligned"
+    },
+    {
+      "move_id": "table_note.caption",
+      "span_ids": [
+        "s7"
+      ],
+      "confidence": "aligned"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim.prop3_scope",
+      "confidence": "aligned",
+      "observed": [
+        {
+          "span_id": "s4",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "claim_id": "claim.signed_bias_drops",
+      "confidence": "exact",
+      "observed": [
+        {
+          "span_id": "s5",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "claim_id": "claim.mae_rises",
+      "confidence": "exact",
+      "observed": [
+        {
+          "span_id": "s5",
+          "index": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "claim.bias_vs_mae_compatible",
+      "confidence": "aligned",
+      "observed": [
+        {
+          "span_id": "s6",
+          "index": 0
+        }
+      ],
+      "main_claim_indices": [
+        0
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "span_id": "s5",
+      "index": 0,
+      "confidence": "exact",
+      "claim_id": "claim.signed_bias_drops",
+      "source_id": "src.resample_signed_bias"
+    },
+    {
+      "span_id": "s5",
+      "index": 1,
+      "confidence": "exact",
+      "claim_id": "claim.mae_rises",
+      "source_id": "src.resample_mae"
+    },
+    {
+      "span_id": "s7",
+      "index": 0,
+      "confidence": "exact",
+      "claim_id": "claim.signed_bias_drops",
+      "source_id": "src.resample_signed_bias",
+      "context": "table_note"
+    },
+    {
+      "span_id": "s7",
+      "index": 1,
+      "confidence": "exact",
+      "claim_id": "claim.mae_rises",
+      "source_id": "src.resample_mae",
+      "context": "table_note"
+    }
+  ],
+  "qualifications": [
+    {
+      "claim_id": "claim.bias_vs_mae_compatible",
+      "qualification": "no general ordering of MAE",
+      "confidence": "aligned",
+      "observed": [
+        {
+          "span_id": "s4",
+          "index": 0
+        },
+        {
+          "span_id": "s7",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "claim_id": "claim.bias_vs_mae_compatible",
+      "qualification": "no variance decomposition supplied",
+      "confidence": "aligned",
+      "observed": [
+        {
+          "span_id": "s6",
+          "index": 0
+        }
+      ]
+    }
+  ]
+}

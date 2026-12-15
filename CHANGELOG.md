@@ -5,6 +5,37 @@ Quill uses semantic versioning:
 - **Minor** releases add guidance, references, or utilities.
 - **Patch** releases make wording fixes.
 
+## Unreleased
+
+- Reader-centered planning. A new [planning reference](skills/quill/references/planning.md)
+  has Quill build a compact reader brief and an argument plan before substantial
+  drafts and restructuring, and the core, drafting, and review guidance use it.
+  The core keeps every guardrail that 0.7.1 and 0.7.3 restored; a test now fails
+  if one is dropped. On the 44 pinned cases (one blind-graded sample each) the
+  change kept fidelity at least as high as 0.7.3 (43/44 against 41/44); see
+  `evals/RESULTS.md`.
+- `quill plan check|schema|affected`, `quill verify`, and `quill handoff check`
+  check an executable brief and plan before drafting and the drafted text after
+  it. Verification has two steps: a blind reading that never sees the plan, then
+  a separate alignment that maps the reading onto the plan and is pinned to it.
+- `quill reader run` and `quill align run` run those two steps in fresh,
+  tool-less Claude or Codex sessions, keep the transcripts, and record a receipt
+  of the prompt sent. `verify` rejects a receipt for any other prompt, and
+  handoff refuses model readings without one. `reader prompt` and `align prompt`
+  print the prompts for human readers or other hosts.
+- Readers quote passages instead of giving byte offsets. `verify` finds each
+  quote exactly, with reflowed whitespace, or as the typeset text of LaTeX
+  source, where every quoted number must still match.
+- The JSON Schemas from `quill plan schema` are generated from the same field
+  rules the parsers enforce, and a test checks the two agree on mutated inputs.
+- `evals/plan_eval.py` compares released Quill (`v0.7.3`, from git), planning
+  alone, and planning with the CLI checks. After each first draft it runs a blind
+  reading, alignment, and verification against the fixture's brief and plan for
+  every arm. A two-sample real-host pilot is in `evals/RESULTS.md`.
+- The blind reader judges whether a passage is substantive against its own
+  role, so an accurate caption or signpost no longer fails as empty prose. In the
+  pilot the earlier wording failed captions in four of six drafts.
+
 ## 0.7.3 — 2026-10-27
 
 - Rule U5 now keeps the project's own code out of the manuscript: file names,
