@@ -5,7 +5,7 @@ Quill uses semantic versioning:
 - **Minor** releases add guidance, references, or utilities.
 - **Patch** releases make wording fixes.
 
-## Unreleased
+## 0.8.0 — 2026-12-15
 
 - Reader-centered planning. A new [planning reference](skills/quill/references/planning.md)
   has Quill build a compact reader brief and an argument plan before substantial
